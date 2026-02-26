@@ -5,7 +5,8 @@
             "Morainstein\\Mvc\\": "src/"
         },
         "files": [
-            "./functions.php"
+            "./functions.php",
+            "./routes.php"
         ]
     },
     "authors": [
