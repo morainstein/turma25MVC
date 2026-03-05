@@ -12,7 +12,6 @@
     <label>Nome: <input type="text" name="nome"></label>
     <label>Email: <input type="email" name="email"></label>
     <label>Senha: <input type="password" name="senha"></label>
-    <label>Data de nascimento: <input type="date" name="data_nascimento"></label>
     <input type="submit" value="Cadastrar">
 
 </form>

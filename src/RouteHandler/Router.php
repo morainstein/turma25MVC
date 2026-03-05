@@ -19,6 +19,10 @@ class Router
 
     static public function realize()
     {
+        /**
+         * Identifica a rota e o método HTTP da requisição.
+         * 
+         */
         $path = $_SERVER['PATH_INFO'] ?? '/';
         $method = $_SERVER['REQUEST_METHOD'];
 
@@ -31,15 +35,23 @@ class Router
             return;
         }
 
+        /**
+         * Verifica se a rota existe.
+         */
         if (!array_key_exists($path, $routes)) {
             http_response_code(404);
             return;
         }
 
+        /**
+         * Instancia o controller e chama o método correspondente à rota.
+         */
         $controllerName = $routes[$path][0];
         $controllerMethod = $routes[$path][1];
 
         $controller = new $controllerName();
         $controller->$controllerMethod();
+
+
     }
 }

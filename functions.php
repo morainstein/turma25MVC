@@ -14,6 +14,16 @@ function view(string $view, array $data = [])
     include_once $path;
 }
 
+function redirectTo(string $path){
+
+    header("location: $path");
+}
+
+function redirectBack(){
+
+    header('location:'. $_SERVER['HTTP_REFERER']);
+}
+
 function headerHTML(string $tittle)
 {
     extract([$tittle]);
