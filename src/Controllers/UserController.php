@@ -13,6 +13,36 @@ class UserController extends Controller
         $this->repository = new UserRepository();
     }
 
+    public function formLogin()
+    {
+        view('formLogin');
+    }
+
+    public function loginInFact()
+    {
+        $email = $_POST['email'];
+        $senha = $_POST['senha'];
+
+        $user = $this->repository->findUserByEmail($email);
+        
+        $login = password_verify($senha,$user->senha);
+
+        if($login){
+            $_SESSION['id'] = $user->id;
+            $_SESSION['nome'] = $user->nome;
+            $_SESSION['email'] = $user->email;
+            redirectTo('/');
+        }else{
+            addFlashMsg('Login inválido');
+        }
+
+    }
+
+    public function logout()
+    {
+        session_destroy();
+        redirectTo('/login');
+    }
 
     public function boasVindas()
     {
@@ -53,20 +83,15 @@ class UserController extends Controller
     }
 
     public function store()
-    {
-        if($_POST['nome'] == ''){
-            addFlashMsg('Nome do usuário não foi inserido');
-        }
-        if($_POST['email'] == ''){
-            addFlashMsg('Email do usuário não foi inserido');
-        }
-
+    {        
         $nome = $_POST['nome'];
         $email = $_POST['email'];
-        $senha = $_POST['senha'];
-        
-        
+        $senha = password_hash($_POST['senha'],PASSWORD_ARGON2I);
+
+        dd($_POST);
+
         $user = new User($nome,$email, $senha);
+
 
         // $this->repository->addUser($user);
 

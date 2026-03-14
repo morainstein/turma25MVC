@@ -7,14 +7,20 @@ class Router
     static private array $getRoutes;
     static private array $postRoutes;
 
-    static public function get(string $path, string $controllerName, string $controllerMethod): void
+    static public function get(string $path, string $controllerName, string $controllerMethod)
     {
-        self::$getRoutes[$path] = [$controllerName, $controllerMethod];
+        $route = new Route(new $controllerName, $controllerMethod);
+        self::$getRoutes[$path] = $route;
+
+        return self::$getRoutes[$path];
     }
 
-    static public function post(string $path, string $controllerName, string $controllerMethod): void
+    static public function post(string $path, string $controllerName, string $controllerMethod)
     {
-        self::$postRoutes[$path] = [$controllerName, $controllerMethod];
+        $route = new Route(new $controllerName, $controllerMethod);
+        self::$postRoutes[$path] = $route;
+
+        return self::$postRoutes[$path];
     }
 
     static public function realize()
@@ -46,12 +52,17 @@ class Router
         /**
          * Instancia o controller e chama o método correspondente à rota.
          */
-        $controllerName = $routes[$path][0];
-        $controllerMethod = $routes[$path][1];
 
-        $controller = new $controllerName();
-        $controller->$controllerMethod();
+        $route = $routes[$path];
+        $route->realize();
 
+        // $controller = new $controllerName();
+        // $controller->$controllerMethod();
 
+        // $controllerName = $routes[$path][0];
+        // $controllerMethod = $routes[$path][1];
+
+        // $controller = new $controllerName();
+        // $controller->$controllerMethod();
     }
 }

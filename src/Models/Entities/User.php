@@ -51,6 +51,6 @@ class User implements Entity
         if(empty($senha)){
             throw new EntityException(EntityException::INVALID_USUARIO_SENHA);
         }
-        $this->senha = password_hash($senha,PASSWORD_ARGON2I);
+        $this->senha = $senha;
     }
 }

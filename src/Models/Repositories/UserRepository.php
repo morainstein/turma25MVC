@@ -68,7 +68,7 @@ class UserRepository extends PdoRepository
     $stmt->execute([$email]);
     $result = $stmt->fetch();
     
-    $user = new User($result['nome'],$result['email'], null);
+    $user = new User($result['nome'],$result['email'], $result['senha']);
     $user->setId($result['id']);
 
     return $user;
