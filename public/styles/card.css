@@ -1,0 +1,16 @@
+.card{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    width: 50vw;
+    height: 250px;
+    padding: 10px;
+    background-color: lightgray;
+}
+.card h2{
+    color: red;
+}
+.card>img{
+    border-radius: 3%;
+}

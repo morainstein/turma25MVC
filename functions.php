@@ -7,11 +7,24 @@ function dd($data, ...$values)
     exit;
 }
 
+function getFlashMsg() : void
+{
+  if(isset($_SESSION['ERROR'])){
+    $msg = $_SESSION['ERROR'];
+        ?>
+            <div class="errorMsg">
+                <p> <?= $msg ?> </p>
+            </div>
+        <?php
+    unset($_SESSION['ERROR']);
+  }
+}
+
 function view(string $view, array $data = [])
 {
     extract($data);
     $path = __DIR__ . "/views/{$view}.php";
-    include_once $path;
+    include $path;
 }
 
 function redirectTo(string $path){
