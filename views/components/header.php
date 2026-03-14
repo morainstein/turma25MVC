@@ -7,4 +7,7 @@
     <link rel="stylesheet" href="/styles/style.css">
 </head>
 <body>
+    <header>
+        <h1>Coude</h1>
+    </header>
     <?php getFlashMsg(); ?>

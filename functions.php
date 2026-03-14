@@ -6,18 +6,23 @@ function dd($data, ...$values)
     var_dump($data,...$values);
     exit;
 }
-
-function getFlashMsg() : void
+function getFlashMsg(): void
 {
   if(isset($_SESSION['ERROR'])){
     $msg = $_SESSION['ERROR'];
         ?>
             <div class="errorMsg">
-                <p> <?= $msg ?> </p>
+                <p> <strong><?= $msg ?></strong> </p>
             </div>
         <?php
     unset($_SESSION['ERROR']);
   }
+}
+
+function addFlashMsg($msg): void
+{
+    $_SESSION['ERROR'] = $msg;
+    redirectBack();
 }
 
 function view(string $view, array $data = [])
